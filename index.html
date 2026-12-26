@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Nokia Snake 3310</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage">
+    <section class="phone-shadow-wrap" aria-label="Nokia 3310 Snake Game">
+      <div class="phone" role="application" aria-label="Retro Nokia handset running Snake">
+        <!-- Top curve & speaker grille -->
+        <div class="phone-top">
+          <div class="speaker" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="brand-badge" aria-hidden="true">NOKIA</div>
+        </div>
+
+        <!-- LCD Bezel -->
+        <div class="screen-bezel">
+          <div class="screen-glass" id="screenGlass">
+            <canvas
+              id="lcdCanvas"
+              width="336"
+              height="240"
+              aria-label="Snake LCD display"
+            ></canvas>
+            <div class="lcd-grid" aria-hidden="true"></div>
+            <div class="lcd-glare" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Navigation Cluster -->
+        <div class="nav-cluster">
+          <div class="soft-keys">
+            <button type="button" class="soft-btn soft-left" id="btnSoftLeft" data-action="ok" aria-label="Select / Start / Pause">
+              <span class="soft-bar"></span>
+            </button>
+            <div class="dpad" aria-label="Directional controls">
+              <button type="button" class="dpad-btn dpad-up" data-dir="UP" aria-label="Move Up">▲</button>
+              <button type="button" class="dpad-btn dpad-left" data-dir="LEFT" aria-label="Move Left">◀</button>
+              <button type="button" class="dpad-btn dpad-right" data-dir="RIGHT" aria-label="Move Right">▶</button>
+              <button type="button" class="dpad-btn dpad-down" data-dir="DOWN" aria-label="Move Down">▼</button>
+            </div>
+            <button type="button" class="soft-btn soft-right" id="btnSoftRight" data-action="back" aria-label="Menu / Back / Mute">
+              <span class="soft-bar soft-bar-red"></span>
+            </button>
+          </div>
+          <div class="call-row">
+            <button type="button" class="side-key key-call" id="btnCall" data-action="ok" aria-label="Start or Resume">
+              <span class="call-glyph"></span>
+            </button>
+            <button type="button" class="side-key key-end" id="btnEnd" data-action="menu" aria-label="Menu or Restart">
+              <span class="end-glyph"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Classic 3x4 Numeric Keypad (2=Up, 4=Left, 5=OK/Pause, 6=Right, 8=Down) -->
+        <div class="keypad" aria-label="Numeric keypad">
+          <button type="button" class="num-key" data-key="1" data-action="backlight" title="Toggle Backlight">
+            <span class="num-digit">1</span>
+            <span class="num-sub">∞ ☀</span>
+          </button>
+          <button type="button" class="num-key num-dir" data-key="2" data-dir="UP">
+            <span class="num-digit">2</span>
+            <span class="num-sub">abc ▲</span>
+          </button>
+          <button type="button" class="num-key" data-key="3" data-action="mute" title="Mute / Unmute">
+            <span class="num-digit">3</span>
+            <span class="num-sub">def ♪</span>
+          </button>
+
+          <button type="button" class="num-key num-dir" data-key="4" data-dir="LEFT">
+            <span class="num-digit">4</span>
+            <span class="num-sub">ghi ◀</span>
+          </button>
+          <button type="button" class="num-key num-ok" data-key="5" data-action="ok" title="Start / Pause / Select">
+            <span class="num-digit">5</span>
+            <span class="num-sub">jkl •</span>
+          </button>
+          <button type="button" class="num-key num-dir" data-key="6" data-dir="RIGHT">
+            <span class="num-digit">6</span>
+            <span class="num-sub">mno ▶</span>
+          </button>
+
+          <button type="button" class="num-key" data-key="7" data-action="speed" title="Change Speed">
+            <span class="num-digit">7</span>
+            <span class="num-sub">pqrs</span>
+          </button>
+          <button type="button" class="num-key num-dir" data-key="8" data-dir="DOWN">
+            <span class="num-digit">8</span>
+            <span class="num-sub">tuv ▼</span>
+          </button>
+          <button type="button" class="num-key" data-key="9" data-action="walls" title="Toggle Walls">
+            <span class="num-digit">9</span>
+            <span class="num-sub">wxyz</span>
+          </button>
+
+          <button type="button" class="num-key" data-key="*" data-action="backlight" title="Toggle Backlight">
+            <span class="num-digit">*</span>
+            <span class="num-sub">+</span>
+          </button>
+          <button type="button" class="num-key" data-key="0" data-action="restart" title="Quick Restart">
+            <span class="num-digit">0</span>
+            <span class="num-sub">␣</span>
+          </button>
+          <button type="button" class="num-key" data-key="#" data-action="mute" title="Toggle Sound">
+            <span class="num-digit">#</span>
+            <span class="num-sub">⇧</span>
+          </button>
+        </div>
+
+        <div class="phone-chin" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <footer class="controls-hint" aria-label="Keyboard shortcuts">
+      <span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> / <kbd>WASD</kbd> / <kbd>2468</kbd> Move</span>
+      <span><kbd>Enter</kbd> / <kbd>Space</kbd> / <kbd>5</kbd> Start &amp; Pause</span>
+      <span><kbd>Esc</kbd> Menu</span>
+      <span><kbd>M</kbd> Sound</span>
+      <span><kbd>L</kbd> Light</span>
+    </footer>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
